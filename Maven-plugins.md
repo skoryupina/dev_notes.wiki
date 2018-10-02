@@ -61,3 +61,11 @@ parent - packaging pom
 ### Mojo Maven Plain Old Java Object
 Each mojo is executable goal.
 Plugin is distribution of mojos.
+
+## Work with Tomcat
+```
+mvn tomcat7:run
+```
+
+## Downloading and Verifying dependencies
+`-U`,`--update-snaphots`. Forces a check for updated releases and snapshots on remote repositories
