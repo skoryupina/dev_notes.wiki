@@ -1,8 +1,8 @@
 ## Different types of profiles
-* per project: defined in pom itself (pom.xml)
-* per user: defined in maven-settings (%USER_HOME%/.m2/settings.xml)
-* global: global maven-settings (%MAVEN_HOME%/conf/settings.xml)
-* profile descriptor: a descriptor located in project basedir (profiles.xml)
+* per project: defined in pom itself `(pom.xml)`
+* per user: defined in maven-settings `(%USER_HOME%/.m2/settings.xml)`
+* global: global maven-settings `(%MAVEN_HOME%/conf/settings.xml)`
+* profile descriptor: a descriptor located in project basedir `(profiles.xml)`
 
 ## Details on profile activation 
 `-P` comma-delimited
