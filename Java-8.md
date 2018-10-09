@@ -52,4 +52,17 @@ public class PeekingInStreams {
   }
 }
 ```
+## Executing Streams in Parallel
+Useful [source](https://docs.oracle.com/javase/tutorial/collections/streams/parallelism.html)
 
+When a stream executes in parallel, the Java runtime partitions the stream into multiple substreams. Aggregate operations iterate over and process these substreams in parallel and then combine the results.
+When you create a stream, it is always a serial stream unless otherwise specified. 
+To create a parallel stream, invoke the operation `Collection.parallelStream`. Alternatively, invoke the operation `BaseStream.parallel`. For example, the following statement calculates the average age of all male members in parallel:
+```
+double average = roster
+    .parallelStream()
+    .filter(p -> p.getGender() == Person.Sex.MALE)
+    .mapToInt(Person::getAge)
+    .average()
+    .getAsDouble();
+```
