@@ -31,3 +31,25 @@ public class InfiniteStreams {
   }
 }
 ```
+## Java 8’s Stream.peek() method
+`Stream<T> peek(Consumer<? super T> action);`
+It has been put as a part of Streams API to provide a method for debugging the Stream elements as they flow from one pipelined operation to another. The `Stream.peek()` method's objective is literally to peek at the contents of the Stream.
+The Consumer logic can be implements as per the specific debugging requirements to debug/log/print the elements.
+
+It is the only method which allows you to consume the elements of a Stream as an intermediate operation. It also provides the guarantee of non-interference (not end the processing of the stream, not modifying the stream). Other methods which allow using a Consumer instance to act on the elements of a stream, such as `forEach()`method or` collect()` method are all terminal operations.
+
+```
+package com.javabrahman.java8.streams;
+import java.util.stream.Stream;
+public class PeekingInStreams {
+  public static void main(String args[]) {
+    Stream.iterate(1, (Integer n) -> n + 1)
+      .peek(n -> System.out.println("number generated: - " + n))
+      .filter(n -> (n % 2 == 0))
+      .peek(n -> System.out.println("Even number filter passed for - " + n))
+      .limit(5)
+      .count();
+  }
+}
+```
+
